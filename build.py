@@ -11,9 +11,10 @@ SITE = {
     "updated": "November 19, 2026",
 }
 
-# status: "testing" = in Google Play testing, "soon" = coming soon
+# status: "live" = public on Google Play, "testing" = in Google Play testing, "soon" = coming soon
+PLAY = {"pebble-pour": "com.pebblepour.game", "block-nest": "com.dka.blocknest"}
 APPS = [
-    ("pebble-pour", "Pebble Pour", "Color sort puzzle", "Pour pebbles from jar to jar until every jar holds one color. Calm, offline, with hidden pebbles and ice jars.", "testing"),
+    ("pebble-pour", "Pebble Pour", "Color sort puzzle", "Pour pebbles from jar to jar until every jar holds one color. Calm, offline, with hidden pebbles, ice jars and a new theme every 10 levels.", "live"),
     ("block-nest", "Block Nest", "Block puzzle", "Drag blocks onto the 8x8 board, clear rows and columns, and chain big combos.", "testing"),
     ("bolt-pop", "Bolt Pop", "Screw puzzle", "Unscrew colorful bolts, drop the plates and sort every bolt into its box.", "soon"),
     ("tile-trio", "Tile Trio", "Tile match", "Tap tiles, match three of a kind and clear the layered board.", "soon"),
@@ -83,7 +84,12 @@ def page(fname, title, desc, body):
 
 def card(a):
     slug, name, kind, text, status = a
-    badge = '<span class="badge live">Testing on Google Play</span>' if status == "testing" else '<span class="badge">Coming soon</span>'
+    if status == "live":
+        badge = f'<a class="badge live" href="https://play.google.com/store/apps/details?id={PLAY[slug]}&amp;referrer=utm_source%3Dwebsite">Get it on Google Play</a>'
+    elif status == "testing":
+        badge = '<span class="badge live">Testing on Google Play</span>'
+    else:
+        badge = '<span class="badge">Coming soon</span>'
     return f"""<article class="app">
   <img src="app-{slug}.webp" width="72" height="72" alt="{name} icon" loading="lazy">
   <div>
@@ -110,7 +116,7 @@ pages["index.html"] = page("index.html", f"{s['brand']} | Mobile puzzle games fo
 </section>
 <section class="wrap section">
   <h2>Featured games</h2>
-  <div class="apps">{''.join(card(a) for a in APPS if a[4] == 'testing')}</div>
+  <div class="apps">{''.join(card(a) for a in APPS if a[4] in ('live', 'testing'))}</div>
   <p><a href="apps.html">All {len(APPS)} games &rarr;</a></p>
 </section>
 <section class="wrap section">
@@ -136,7 +142,7 @@ pages["about.html"] = page("about.html", f"About | {s['brand']}",
   <h1>About us</h1>
   <p class="lead">{s['brand']} is a small, independent studio from India that makes casual puzzle games for Android phones and tablets.</p>
   <p>We started in 2026 with one idea: puzzle games should be relaxing and fair. That means clear rules, no impossible levels, no pressure to pay, and games that run well on every phone, including older and low-cost devices.</p>
-  <p>Our first titles, Pebble Pour and Block Nest, are in testing on Google Play, and nine more games are on the way.</p>
+  <p>Our first game, Pebble Pour, is out now on Google Play. Block Nest is in testing, and nine more games are on the way.</p>
   <h2>Company details</h2>
   <dl class="facts">
     <dt>Business name</dt><dd>{s['legal_name']}</dd>
